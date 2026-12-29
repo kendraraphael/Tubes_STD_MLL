@@ -40,16 +40,26 @@ int inputInt(string prompt) {
 }
 
 void seedDummyData(ListResep &LR) {
-    Resep r1, r2, r3;
+    Resep r1, r2, r3, r4, r5, r6, r7, r8;;
     Bahan b1, b2, b3, b4, b5, b6, b7, b8;
 
-    r1.idResep = 1; r1.namaResep = "Nasi_Goreng_Kampung"; r1.kategori = "Makanan_Utama"; r1.waktuMasak = 15;
-    r2.idResep = 2; r2.namaResep = "Ayam_Goreng_Lengkuas"; r2.kategori = "Lauk_Pauk"; r2.waktuMasak = 45;
-    r3.idResep = 3; r3.namaResep = "Telur_Dadar_Padang"; r3.kategori = "Lauk_Pauk"; r3.waktuMasak = 20;
+    r1.idResep = 1; r1.namaResep = "Nasi_Goreng_Kampung"; r1.kategori = "Gurih"; r1.waktuMasak = 15;
+    r2.idResep = 2; r2.namaResep = "Ayam_Goreng_Lengkuas"; r2.kategori = "Gurih"; r2.waktuMasak = 45;
+    r3.idResep = 3; r3.namaResep = "Telur_Dadar_Padang"; r3.kategori = "Gurih"; r3.waktuMasak = 20;
+    r4.idResep = 4; r4.namaResep = "Klepon"; r4.kategori = "Manis"; r4.waktuMasak = 30;
+    r5.idResep = 5; r5.namaResep = "Ayam_Geprek"; r5.kategori = "Pedas"; r5.waktuMasak = 40;
+    r6.idResep = 6; r6.namaResep = "Sayur_Asem"; r6.kategori = "Asam"; r6.waktuMasak = 35;
+    r7.idResep = 7; r7.namaResep = "Soto_Ayam"; r7.kategori = "Gurih"; r7.waktuMasak = 60;
+    r8.idResep = 8; r8.namaResep = "Asinan_Buah"; r8.kategori = "HIHU"; r8.waktuMasak = 20;
 
     insertFirstResep(LR, alokasiResep(r1));
     insertFirstResep(LR, alokasiResep(r2));
     insertFirstResep(LR, alokasiResep(r3));
+    insertFirstResep(LR, alokasiResep(r4));
+    insertFirstResep(LR, alokasiResep(r5));
+    insertFirstResep(LR, alokasiResep(r6));
+    insertFirstResep(LR, alokasiResep(r7));
+    insertFirstResep(LR, alokasiResep(r8));
 
     /* Bahan untuk R01 (Nasi Goreng Kampung) */
     b1.idBahan = 1; b1.namaBahan = "Nasi_Putih"; b1.takaran = "1_piring";
@@ -72,6 +82,34 @@ void seedDummyData(ListResep &LR) {
     b8.idBahan = 2; b8.namaBahan = "Bawang_Merah"; b8.takaran = "5_siung";
     addBahanToResep(LR, 3, b7);
     addBahanToResep(LR, 3, b8);
+
+    // Klepon
+    addBahanToResep(LR, 4, {1, "Tepung_Ketan", "200_gram"});
+    addBahanToResep(LR, 4, {2, "Gula_Merah", "100_gram"});
+    addBahanToResep(LR, 4, {3, "Kelapa_Parut", "100_gram"});
+
+    // Ayam Geprek
+    addBahanToResep(LR, 5, {1, "Daging_Ayam", "500_gram"});
+    addBahanToResep(LR, 5, {2, "Tepung_Terigu", "150_gram"});
+    addBahanToResep(LR, 5, {3, "Cabai_Rawit", "15_buah"});
+    addBahanToResep(LR, 5, {4, "Bawang_Putih", "3_siung"});
+
+    // Sayur Asem
+    addBahanToResep(LR, 6, {1, "Asam_Jawa", "2_sdm"});
+    addBahanToResep(LR, 6, {2, "Jagung_Manis", "1_buah"});
+    addBahanToResep(LR, 6, {3, "Kacang_Panjang", "5_batang"});
+
+    // Soto Ayam
+    addBahanToResep(LR, 7, {1, "Daging_Ayam", "500_gram"});
+    addBahanToResep(LR, 7, {2, "Kunyit", "3_cm"});
+    addBahanToResep(LR, 7, {3, "Serai", "2_batang"});
+    addBahanToResep(LR, 7, {4, "Bawang_Merah", "6_siung"});
+    addBahanToResep(LR, 7, {5, "Bawang_Putih", "4_siung"});
+
+    // Asinan Buah
+    addBahanToResep(LR, 8, {1, "Mangga_Muda", "1_buah"});
+    addBahanToResep(LR, 8, {2, "Nanas", "1_buah"});
+    addBahanToResep(LR, 8, {3, "Gula_Pasir", "100_gram"});
 }
 
 int main() {
@@ -112,7 +150,7 @@ int main() {
             case 1:
                 cout << "=== TAMBAH RESEP BARU ===" << endl;
                 tempResep.idResep = generateIDResep(LR);
-                cout << "ID Resep (otomatis): " << tempResep.idResep << endl;
+                cout << "ID Resep: " << tempResep.idResep << endl;
                 cout << "Nama Resep (gunakan _ untuk spasi): ";
                 cin >> tempResep.namaResep;
                 cout << "Kategori (gunakan _ untuk spasi): ";
@@ -131,7 +169,7 @@ int main() {
                 pR = findResep(LR, idR);
                 if (pR != nullptr) {
                     tempBahan.idBahan = generateIDBahan(pR);
-                    cout << "ID Bahan (otomatis): " << tempBahan.idBahan << endl;
+                    cout << "ID Bahan: " << tempBahan.idBahan << endl;
                     cout << "Nama Bahan (gunakan _ untuk spasi): ";
                     cin >> tempBahan.namaBahan;
                     cout << "Takaran (misal: 200_gram): ";
