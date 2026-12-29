@@ -67,13 +67,11 @@ void deleteResepByID(ListResep &LR, int idResep) {
     } else {
         while (target->child.first != nullptr) {
             deleteLastBahan(target->child, bHapus);
-            delete bHapus;
             bHapus = nullptr;
         }
 
         if (LR.first == target) {
             deleteFirstResep(LR, curr);
-            delete curr;
             curr = nullptr;
         } else {
             prev = LR.first;
@@ -87,7 +85,6 @@ void deleteResepByID(ListResep &LR, int idResep) {
             }
             if (ketemu) {
                 prev->next = target->next;
-                delete target;
                 target = nullptr;
             }
         }
@@ -201,7 +198,6 @@ void deleteBahanFromResep(adrResep P, int idBahan) {
             } else {
                 prev->next = curr->next;
             }
-            delete curr;
             curr = nullptr;
             cout << endl << "Bahan berhasil dihapus dari resep." << endl;
         } else {
