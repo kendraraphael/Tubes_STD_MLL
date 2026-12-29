@@ -7,14 +7,14 @@
 using namespace std;
 
 struct Resep {
-    string idResep;
+    int idResep;
     string namaResep;
     string kategori;
     int waktuMasak;
 };
 
 struct Bahan {
-    string idBahan;
+    int idBahan;
     string namaBahan;
     string takaran;
 };
@@ -57,11 +57,11 @@ void deleteFirstResep(ListResep &L, adrResep &P);
 /* I.S. List resep L tidak kosong
    F.S. Elemen pertama list L dihapus dan disimpan di P */
 
-void deleteResepByID(ListResep &LR, string idResep);
+void deleteResepByID(ListResep &LR, int idResep);
 /* I.S. List resep LR terdefinisi, idResep terdefinisi
    F.S. Resep dengan idResep beserta seluruh node bahan (child) di dalamnya terhapus */
 
-adrResep findResep(ListResep L, string idResep);
+adrResep findResep(ListResep L, int idResep);
 /* I.S. List resep L terdefinisi, idResep terdefinisi
    F.S. Mengembalikan alamat elemen resep jika ditemukan, atau NULL jika tidak ditemukan */
 
@@ -85,19 +85,19 @@ void deleteLastBahan(ListBahan &L, adrBahan &P);
 /* I.S. List bahan L tidak kosong
    F.S. Elemen terakhir list L dihapus dan disimpan di P */
 
-adrBahan findBahanInResep(adrResep P, string idBahan);
+adrBahan findBahanInResep(adrResep P, int idBahan);
 /* I.S. Pointer resep P terdefinisi, idBahan terdefinisi
    F.S. Mengembalikan alamat elemen bahan pada resep P jika ditemukan, atau NULL jika tidak */
 
-void deleteBahanFromResep(adrResep P, string idBahan);
+void deleteBahanFromResep(adrResep P, int idBahan);
 /* I.S. Pointer resep P terdefinisi, idBahan terdefinisi
    F.S. Node bahan dengan idBahan pada list child resep P terhapus jika ditemukan */
 
-void addBahanToResep(ListResep &LR, string idResep, Bahan dataBahan);
+void addBahanToResep(ListResep &LR, int idResep, Bahan dataBahan);
 /* I.S. List resep LR, idResep, dan dataBahan terdefinisi
    F.S. Bahan baru dialokasikan dan ditambahkan di akhir list child milik resep ber-ID idResep */
 
-void showBahanDariResep(ListResep LR, string idResep);
+void showBahanDariResep(ListResep LR, int idResep);
 /* I.S. List resep LR dan idResep terdefinisi
    F.S. Menampilkan daftar bahan beserta takaran yang dimiliki oleh resep tersebut */
 
@@ -117,11 +117,11 @@ void showResepTerumit(ListResep LR);
 /* I.S. List resep LR terdefinisi
    F.S. Menampilkan resep dengan jumlah bahan terbanyak */
 
-void updateResep(ListResep &LR, string idResep, string namaBaru, string kategoriBaru, int waktuBaru);
+void updateResep(ListResep &LR, int idResep, string namaBaru, string kategoriBaru, int waktuBaru);
 /* I.S. List resep LR, idResep, namaBaru, kategoriBaru, dan waktuBaru terdefinisi
    F.S. Data resep (nama, kategori, waktuMasak) dengan idResep diperbarui jika ditemukan */
 
-void updateBahanInResep(ListResep &LR, string idResep, string idBahan, string namaBahanBaru, string takaranBaru);
+void updateBahanInResep(ListResep &LR, int idResep, int idBahan, string namaBahanBaru, string takaranBaru);
 /* I.S. List resep LR, idResep, idBahan, namaBahanBaru, dan takaranBaru terdefinisi
    F.S. Data bahan (namaBahan, takaran) pada resep idResep diperbarui jika ditemukan */
 
@@ -129,13 +129,12 @@ void showResepByKategori(ListResep LR, string kategori);
 /* I.S. List resep LR dan kategori terdefinisi
    F.S. Menampilkan seluruh resep yang memiliki kategori sesuai input */
 
-string generateIDResep(ListResep L);
+int generateIDResep(ListResep L);
 /* I.S. List resep L terdefinisi
-   F.S. Mengembalikan ID resep baru otomatis dengan format R01, R02, dst. */
+   F.S. Mengembalikan ID resep baru otomatis (1, 2, 3, dst.) */
 
-string generateIDBahan(adrResep P);
+int generateIDBahan(adrResep P);
 /* I.S. Pointer resep P terdefinisi
-   F.S. Mengembalikan ID bahan baru otomatis untuk resep P dengan format B01, B02, dst. */
-
+   F.S. Mengembalikan ID bahan baru otomatis untuk resep P (1, 2, 3, dst.) */
 
 #endif

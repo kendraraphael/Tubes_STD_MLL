@@ -43,43 +43,43 @@ void seedDummyData(ListResep &LR) {
     Resep r1, r2, r3;
     Bahan b1, b2, b3, b4, b5, b6, b7, b8;
 
-    r1.idResep = "R01"; r1.namaResep = "Nasi_Goreng_Kampung"; r1.kategori = "Makanan_Utama"; r1.waktuMasak = 15;
-    r2.idResep = "R02"; r2.namaResep = "Ayam_Goreng_Lengkuas"; r2.kategori = "Lauk_Pauk"; r2.waktuMasak = 45;
-    r3.idResep = "R03"; r3.namaResep = "Telur_Dadar_Padang"; r3.kategori = "Lauk_Pauk"; r3.waktuMasak = 20;
+    r1.idResep = 1; r1.namaResep = "Nasi_Goreng_Kampung"; r1.kategori = "Makanan_Utama"; r1.waktuMasak = 15;
+    r2.idResep = 2; r2.namaResep = "Ayam_Goreng_Lengkuas"; r2.kategori = "Lauk_Pauk"; r2.waktuMasak = 45;
+    r3.idResep = 3; r3.namaResep = "Telur_Dadar_Padang"; r3.kategori = "Lauk_Pauk"; r3.waktuMasak = 20;
 
     insertFirstResep(LR, alokasiResep(r1));
     insertFirstResep(LR, alokasiResep(r2));
     insertFirstResep(LR, alokasiResep(r3));
 
     /* Bahan untuk R01 (Nasi Goreng Kampung) */
-    b1.idBahan = "B01"; b1.namaBahan = "Nasi_Putih"; b1.takaran = "1_piring";
-    b2.idBahan = "B02"; b2.namaBahan = "Telur_Ayam"; b2.takaran = "1_butir";
-    b3.idBahan = "B03"; b3.namaBahan = "Bawang_Merah"; b3.takaran = "4_siung";
-    b4.idBahan = "B04"; b4.namaBahan = "Bawang_Putih"; b4.takaran = "2_siung";
-    addBahanToResep(LR, "R01", b1);
-    addBahanToResep(LR, "R01", b2);
-    addBahanToResep(LR, "R01", b3);
-    addBahanToResep(LR, "R01", b4);
+    b1.idBahan = 1; b1.namaBahan = "Nasi_Putih"; b1.takaran = "1_piring";
+    b2.idBahan = 2; b2.namaBahan = "Telur_Ayam"; b2.takaran = "1_butir";
+    b3.idBahan = 3; b3.namaBahan = "Bawang_Merah"; b3.takaran = "4_siung";
+    b4.idBahan = 4; b4.namaBahan = "Bawang_Putih"; b4.takaran = "2_siung";
+    addBahanToResep(LR, 1, b1);
+    addBahanToResep(LR, 1, b2);
+    addBahanToResep(LR, 1, b3);
+    addBahanToResep(LR, 1, b4);
 
     /* Bahan untuk R02 (Ayam Goreng Lengkuas) */
-    b5.idBahan = "B01"; b5.namaBahan = "Daging_Ayam"; b5.takaran = "500_gram";
-    b6.idBahan = "B02"; b6.namaBahan = "Bawang_Putih"; b6.takaran = "5_siung";
-    addBahanToResep(LR, "R02", b5);
-    addBahanToResep(LR, "R02", b6);
+    b5.idBahan = 1; b5.namaBahan = "Daging_Ayam"; b5.takaran = "500_gram";
+    b6.idBahan = 2; b6.namaBahan = "Bawang_Putih"; b6.takaran = "5_siung";
+    addBahanToResep(LR, 2, b5);
+    addBahanToResep(LR, 2, b6);
 
     /* Bahan untuk R03 (Telur Dadar Padang) */
-    b7.idBahan = "B01"; b7.namaBahan = "Telur_Ayam"; b7.takaran = "3_butir";
-    b8.idBahan = "B02"; b8.namaBahan = "Bawang_Merah"; b8.takaran = "5_siung";
-    addBahanToResep(LR, "R03", b7);
-    addBahanToResep(LR, "R03", b8);
+    b7.idBahan = 1; b7.namaBahan = "Telur_Ayam"; b7.takaran = "3_butir";
+    b8.idBahan = 2; b8.namaBahan = "Bawang_Merah"; b8.takaran = "5_siung";
+    addBahanToResep(LR, 3, b7);
+    addBahanToResep(LR, 3, b8);
 }
 
 int main() {
     ListResep LR;
-    int pilihan;
+    int pilihan, idR, idB;
     Resep tempResep;
     Bahan tempBahan;
-    string idR, idB, namaB, kategori;
+    string namaB, kategori;
     adrResep pR;
 
     createListResep(LR);
@@ -127,8 +127,7 @@ int main() {
             case 2:
                 cout << "=== TAMBAH BAHAN KE RESEP ===" << endl;
                 showAllResep(LR);
-                cout << "Masukkan ID Resep tujuan: ";
-                cin >> idR;
+                idR = inputInt("Masukkan ID Resep tujuan: ");
                 pR = findResep(LR, idR);
                 if (pR != nullptr) {
                     tempBahan.idBahan = generateIDBahan(pR);
@@ -138,10 +137,11 @@ int main() {
                     cout << "Takaran (misal: 200_gram): ";
                     cin >> tempBahan.takaran;
                     addBahanToResep(LR, idR, tempBahan);
+                    pauseScreen();
                 } else {
                     cout << "ID Resep tidak ditemukan." << endl;
+                    pauseSimple();
                 }
-                pauseScreen();
                 break;
 
             case 3:
@@ -157,11 +157,10 @@ int main() {
             case 5:
                 cout << "=== CARI BAHAN DARI SEBUAH RESEP ===" << endl;
                 showAllResep(LR);
-                cout << "Masukkan ID Resep: ";
-                cin >> idR;
+                idR = inputInt("Masukkan ID Resep: ");
                 cout << endl;
                 showBahanDariResep(LR, idR);
-                pauseScreen();
+                pauseSimple();
                 break;
 
             case 6:
@@ -176,30 +175,27 @@ int main() {
             case 7:
                 cout << "=== HAPUS SATU BAHAN DARI RESEP ===" << endl;
                 showAllResep(LR);
-                cout << "Masukkan ID Resep: ";
-                cin >> idR;
+                idR = inputInt("Masukkan ID Resep: ");
                 cout << endl;
                 pR = findResep(LR, idR);
                 if (pR != nullptr) {
                     showBahanDariResep(LR, idR);
-                    cout << "Masukkan ID Bahan yang akan dihapus: ";
-                    cin >> idB;
+                    idB = inputInt("Masukkan ID Bahan yang akan dihapus: ");
                     deleteBahanFromResep(pR, idB);
                     cout << endl;
                     showBahanDariResep(LR, idR);
                 } else {
                     cout << "ID Resep tidak ditemukan." << endl;
                 }
-                pauseScreen();
+                pauseSimple();
                 break;
 
             case 8:
                 cout << "=== HAPUS RESEP ===" << endl;
                 showAllResep(LR);
-                cout << "Masukkan ID Resep yang akan dihapus: ";
-                cin >> idR;
+                idR = inputInt("Masukkan ID Resep yang akan dihapus: ");
                 deleteResepByID(LR, idR);
-                pauseScreen();
+                pauseSimple();
                 break;
 
             case 9:
@@ -211,8 +207,7 @@ int main() {
             case 10:
                 cout << "=== UPDATE DATA RESEP ===" << endl;
                 showAllResep(LR);
-                cout << "Masukkan ID Resep yang akan diupdate: ";
-                cin >> idR;
+                idR = inputInt("Masukkan ID Resep yang akan diupdate: ");
                 if (findResep(LR, idR) != nullptr) {
                     cout << "Nama Resep Baru: ";
                     cin >> tempResep.namaResep;
@@ -220,37 +215,36 @@ int main() {
                     cin >> tempResep.kategori;
                     tempResep.waktuMasak = inputInt("Waktu Masak Baru (menit): ");
                     updateResep(LR, idR, tempResep.namaResep, tempResep.kategori, tempResep.waktuMasak);
-                    pauseSimple();
                 } else {
                     cout << "ID Resep tidak ditemukan." << endl;
-                    pauseScreen();
                 }
+                pauseSimple();
                 break;
 
             case 11:
                 cout << "=== UPDATE DATA BAHAN DALAM RESEP ===" << endl;
                 showAllResep(LR);
-                cout << "Masukkan ID Resep: ";
-                cin >> idR;
+                idR = inputInt("Masukkan ID Resep: ");
                 pR = findResep(LR, idR);
                 if (pR != nullptr) {
                     cout << endl;
                     showBahanDariResep(LR, idR);
-                    cout << "Masukkan ID Bahan yang akan diupdate: ";
-                    cin >> idB;
+                    idB = inputInt("Masukkan ID Bahan yang akan diupdate: ");
                     if (findBahanInResep(pR, idB) != nullptr) {
                         cout << "Nama Bahan Baru: ";
                         cin >> tempBahan.namaBahan;
                         cout << "Takaran Baru: ";
                         cin >> tempBahan.takaran;
                         updateBahanInResep(LR, idR, idB, tempBahan.namaBahan, tempBahan.takaran);
+                        pauseScreen();
                     } else {
                         cout << "ID Bahan tidak ditemukan di resep ini." << endl;
+                        pauseSimple();
                     }
                 } else {
                     cout << "ID Resep tidak ditemukan." << endl;
+                    pauseSimple();
                 }
-                pauseScreen();
                 break;
 
             case 12:

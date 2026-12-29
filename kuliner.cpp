@@ -1,4 +1,6 @@
 #include "kuliner.h"
+#include <iostream>
+#include <string>
 
 void createListResep(ListResep &L) {
     L.first = nullptr;
@@ -32,7 +34,7 @@ void deleteFirstResep(ListResep &L, adrResep &P) {
     }
 }
 
-adrResep findResep(ListResep L, string idResep) {
+adrResep findResep(ListResep L, int idResep) {
     adrResep P;
     adrResep found;
     bool ketemu;
@@ -52,7 +54,7 @@ adrResep findResep(ListResep L, string idResep) {
     return found;
 }
 
-void deleteResepByID(ListResep &LR, string idResep) {
+void deleteResepByID(ListResep &LR, int idResep) {
     adrResep target;
     adrResep prev;
     adrResep curr;
@@ -65,11 +67,13 @@ void deleteResepByID(ListResep &LR, string idResep) {
     } else {
         while (target->child.first != nullptr) {
             deleteLastBahan(target->child, bHapus);
+            delete bHapus;
             bHapus = nullptr;
         }
 
         if (LR.first == target) {
             deleteFirstResep(LR, curr);
+            delete curr;
             curr = nullptr;
         } else {
             prev = LR.first;
@@ -83,6 +87,7 @@ void deleteResepByID(ListResep &LR, string idResep) {
             }
             if (ketemu) {
                 prev->next = target->next;
+                delete target;
                 target = nullptr;
             }
         }
@@ -148,7 +153,7 @@ void deleteLastBahan(ListBahan &L, adrBahan &P) {
     }
 }
 
-adrBahan findBahanInResep(adrResep P, string idBahan) {
+adrBahan findBahanInResep(adrResep P, int idBahan) {
     adrBahan B;
     adrBahan found;
     bool ketemu;
@@ -169,7 +174,7 @@ adrBahan findBahanInResep(adrResep P, string idBahan) {
     return found;
 }
 
-void deleteBahanFromResep(adrResep P, string idBahan) {
+void deleteBahanFromResep(adrResep P, int idBahan) {
     adrBahan curr;
     adrBahan prev;
     bool ketemu;
@@ -196,6 +201,7 @@ void deleteBahanFromResep(adrResep P, string idBahan) {
             } else {
                 prev->next = curr->next;
             }
+            delete curr;
             curr = nullptr;
             cout << endl << "Bahan berhasil dihapus dari resep." << endl;
         } else {
@@ -204,7 +210,7 @@ void deleteBahanFromResep(adrResep P, string idBahan) {
     }
 }
 
-void addBahanToResep(ListResep &LR, string idResep, Bahan dataBahan) {
+void addBahanToResep(ListResep &LR, int idResep, Bahan dataBahan) {
     adrResep P;
     adrBahan B;
 
@@ -222,7 +228,7 @@ void addBahanToResep(ListResep &LR, string idResep, Bahan dataBahan) {
     }
 }
 
-void showBahanDariResep(ListResep LR, string idResep) {
+void showBahanDariResep(ListResep LR, int idResep) {
     adrResep P;
     adrBahan B;
 
@@ -348,7 +354,7 @@ void showResepTerumit(ListResep LR) {
     }
 }
 
-void updateResep(ListResep &LR, string idResep, string namaBaru, string kategoriBaru, int waktuBaru) {
+void updateResep(ListResep &LR, int idResep, string namaBaru, string kategoriBaru, int waktuBaru) {
     adrResep P;
 
     P = findResep(LR, idResep);
@@ -362,7 +368,7 @@ void updateResep(ListResep &LR, string idResep, string namaBaru, string kategori
     }
 }
 
-void updateBahanInResep(ListResep &LR, string idResep, string idBahan, string namaBahanBaru, string takaranBaru) {
+void updateBahanInResep(ListResep &LR, int idResep, int idBahan, string namaBahanBaru, string takaranBaru) {
     adrResep P;
     adrBahan B;
 
@@ -403,51 +409,32 @@ void showResepByKategori(ListResep LR, string kategori) {
     }
 }
 
-string generateIDResep(ListResep L) {
+int generateIDResep(ListResep L) {
     adrResep P;
-    int maxNum = 0;
-    int num;
+    int maxID = 0;
 
     P = L.first;
     while (P != nullptr) {
-        if (P->info.idResep.length() > 1 && P->info.idResep[0] == 'R') {
-            num = stoi(P->info.idResep.substr(1));
-            if (num > maxNum) {
-                maxNum = num;
-            }
+        if (P->info.idResep > maxID) {
+            maxID = P->info.idResep;
         }
         P = P->next;
     }
-
-    int nextNum = maxNum + 1;
-    if (nextNum < 10) {
-        return "R0" + to_string(nextNum);
-    }
-    return "R" + to_string(nextNum);
+    return maxID + 1;
 }
 
-string generateIDBahan(adrResep P) {
+int generateIDBahan(adrResep P) {
     adrBahan B;
-    int maxNum = 0;
-    int num;
+    int maxID = 0;
 
     if (P != nullptr) {
         B = P->child.first;
         while (B != nullptr) {
-            if (B->info.idBahan.length() > 1 && B->info.idBahan[0] == 'B') {
-                num = stoi(B->info.idBahan.substr(1));
-                if (num > maxNum) {
-                    maxNum = num;
-                }
+            if (B->info.idBahan > maxID) {
+                maxID = B->info.idBahan;
             }
             B = B->next;
         }
     }
-
-    int nextNum = maxNum + 1;
-    if (nextNum < 10) {
-        return "B0" + to_string(nextNum);
-    }
-    return "B" + to_string(nextNum);
+    return maxID + 1;
 }
-
